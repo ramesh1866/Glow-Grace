@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Glow & Grace admin dashboard for managing product inventory.">
+  <title>Glow & Grace Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 52px 0; }
+    .admin-grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+    .admin-panel { padding: 24px; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+    .admin-panel form { display: grid; gap: 12px; }
+    .admin-list { display: grid; gap: 12px; }
+    .admin-item { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+    .admin-item img { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; }
+    .admin-actions { display: flex; gap: 8px; }
+    .icon-btn { border: 1px solid var(--line); background: white; color: var(--rose-dark); border-radius: 999px; padding: 9px 12px; cursor: pointer; font-weight: 800; }
+    .locked { min-height: 70vh; display: grid; place-items: center; }
+    @media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } .admin-item { grid-template-columns: 64px 1fr; } .admin-actions { grid-column: 2; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html#home">
+      <span class="logo-gem">G</span>
+      <span>Glow & Grace</span>
+    </a>
+    <nav class="top-nav" style="display:flex">
+      <a href="index.html#home">Store</a>
+      <a href="index.html#cart">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="locked" id="loginPanel">
+      <div class="auth-card">
+        <p class="eyebrow">Admin only</p>
+        <h1>Admin Login</h1>
+        <form id="adminLoginForm">
+          <input id="adminUser" required placeholder="Username">
+          <input id="adminPass" type="password" required placeholder="Password">
+          <button class="primary-btn" type="submit">Login</button>
+        </form>
+        <p id="adminLoginStatus"></p>
+      </div>
+    </section>
+
+    <section class="admin-shell hidden" id="dashboard">
+      <div class="section-head">
+        <p class="eyebrow">Protected dashboard</p>
+        <h1>Manage Inventory</h1>
+      </div>
+      <div class="admin-grid">
+        <aside class="admin-panel">
+          <h2 id="formTitle">Add Product</h2>
+          <form id="productForm">
+            <input id="productId" type="hidden">
+            <input id="productName" required placeholder="Product name">
+            <input id="productPrice" type="number" min="1" required placeholder="Product price">
+            <select id="productCategory" required></select>
+            <textarea id="productDescription" required placeholder="Description"></textarea>
+            <input id="productImage" type="file" accept="image/*">
+            <input id="productImageUrl" placeholder="Or paste product image URL">
+            <button class="primary-btn" type="submit">Save Product</button>
+            <button class="secondary-btn" type="button" id="resetForm">Clear</button>
+          </form>
+        </aside>
+        <section class="admin-panel">
+          <h2>Products</h2>
+          <div class="admin-list" id="adminProductList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
